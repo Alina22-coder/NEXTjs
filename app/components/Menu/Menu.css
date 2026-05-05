@@ -1,0 +1,19 @@
+.menu {
+  color: white;
+  background: royalblue;
+}
+
+.menu-list {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+
+  width: 400px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.menu-link:hover {
+  color: rgb(220, 220, 220);
+  transition: all 1s ease;
+}

@@ -24,3 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.main,
+.users,
+.posts,
+.comments {
+  padding: 20px 80px;
+  height: 90vh;
+}
+
+.user-id,
+.post-id,
+.comment-id {
+  padding: 20px 80px;
+  height: 90vh;
+}

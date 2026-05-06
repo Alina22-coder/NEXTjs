@@ -15,3 +15,20 @@ export async function POST(req: Request) {
     data: result.data,
   });
 }
+
+export async function createUser(formData: FormData): Promise<void> {
+  const data = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    password: formData.get("password"),
+  };
+
+  const result = userSchema.safeParse(data);
+
+  if (!result.success) {
+    console.log("errors");
+    return;
+  }
+
+  console.log("SUCCESS", result.data);
+}

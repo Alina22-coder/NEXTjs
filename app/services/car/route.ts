@@ -1,0 +1,34 @@
+import { carSchema } from "@/lib/schema";
+import { NextResponse } from "next/server";
+
+export async function POST(req: Request) {
+  const body = await req.json();
+
+  const result = carSchema.safeParse(body);
+
+  if (!result.success) {
+    return NextResponse.json({ errors: result.error.flatten() });
+  }
+
+  return NextResponse.json({
+    message: "OK",
+    data: result.data,
+  });
+}
+
+export async function createCar(formData: FormData): Promise<void> {
+  const data = {
+    brand: formData.get("brand"),
+    price: Number(formData.get("price")),
+    year: Number(formData.get("year")),
+  };
+
+  const result = carSchema.safeParse(data);
+
+  if (!result.success) {
+    console.log(result.error.flatten());
+    return;
+  }
+
+  console.log("SUCCESS", result.data);
+}

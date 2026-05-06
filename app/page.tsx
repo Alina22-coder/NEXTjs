@@ -3,6 +3,7 @@
 import { UserFormData, userSchema } from "@/lib/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { createUser } from "./services/user/route";
 
 export default function Home() {
   const {
@@ -24,8 +25,9 @@ export default function Home() {
   };
 
   return (
-    <>
-      <form onSubmit={handleSubmit(onSubmit)}>
+    <div className="main">
+      main page
+      {/* <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           <input {...register("name")} placeholder="Name" />
           {errors.name && <p>{errors.name.message}</p>}
@@ -40,6 +42,22 @@ export default function Home() {
         </div>
         <button type="submit">Submit</button>
       </form>
-    </>
+
+      <br />
+
+      <form action={createUser}>
+        <div>
+          <input type="text" name="name" placeholder="Name" />
+        </div>
+        <div>
+          <input type="email" name="email" placeholder="Email" />
+        </div>
+        <div>
+          <input type="password" name="password" placeholder="Password" />
+        </div>
+
+        <button type="submit">Create User</button>
+      </form> */}
+    </div>
   );
 }

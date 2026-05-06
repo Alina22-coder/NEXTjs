@@ -1,5 +1,45 @@
-import Image from "next/image";
+"use client";
+
+import { UserFormData, userSchema } from "@/lib/schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
 export default function Home() {
-  return <>main page</>;
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<UserFormData>({
+    resolver: zodResolver(userSchema),
+  });
+
+  const onSubmit = async (data: UserFormData) => {
+    const res = await fetch("/api/user", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+
+    const json = await res.json();
+    console.log(json);
+  };
+
+  return (
+    <>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div>
+          <input {...register("name")} placeholder="Name" />
+          {errors.name && <p>{errors.name.message}</p>}
+        </div>
+        <div>
+          <input {...register("email")} placeholder="Email" />
+          {errors.email && <p>{errors.email.message}</p>}
+        </div>
+        <div>
+          <input {...register("password")} placeholder="Password" />
+          {errors.password && <p>{errors.password.message}</p>}
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </>
+  );
 }
